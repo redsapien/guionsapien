@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Sapien | Teleprompter 49s</title>
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #FF3C00;
+            --text: #e0e0e0;
+            --block: #111;
+        }
+
+        body { 
+            background-color: var(--bg); 
+            color: var(--text); 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            margin: 0; 
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Barra de navegación fija con herramientas */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            background: rgba(5, 5, 5, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        #timer { 
+            font-size: 2.2rem; 
+            font-weight: bold; 
+            color: var(--accent); 
+            font-variant-numeric: tabular-nums; 
+        }
+
+        .controls { display: flex; gap: 10px; }
+
+        button { 
+            background: var(--accent); 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            font-size: 0.9rem; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        button:hover { filter: brightness(1.2); }
+        button.secondary { background: #444; }
+
+        /* Cuerpo del guion */
+        .container { max-width: 800px; margin: 20px auto; padding: 20px; }
+        
+        .block {
+            background: var(--block);
+            padding: 25px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            font-size: 1.35rem;
+        }
+        .block h4 {
+            color: var(--accent);
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sticky-nav">
+        <div id="timer">00:00</div>
+        <div class="controls">
+            <button id="playPauseBtn" onclick="toggleTimer()">Iniciar / Pausa</button>
+            <button class="secondary" onclick="resetTimer()">Reiniciar</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="block">
+            <h4>07s - 17s</h4>
+            <p>Creamos un ecosistema digital de ventas que la está rompiendo en Manizales y en todo Colombia, incluyendo su sitio web profesional con Inteligencia Artificial que atiende a sus clientes por usted.</p>
+        </div>
+            
+        <div class="block">
+            <h4>17s - 29s</h4>
+            <p>Miren por ejemplo a Salchipotato Manizales: más de tres mil clientes directos a WhatsApp, con un costo de adquisición de menos de mil pesos por mensaje; además de un posicionamiento top en Google que pone su marca en el radar.</p>
+        </div>
+            
+        <div class="block">
+            <h4>29s - 40s</h4>
+            <p>A diferencia de las agencias tradicionales o marketeros que solo le pasan un PDF aburrido, nosotros le entregamos un panel de control 24/7 súper sencillo, donde usted puede monitorear cómo trabaja el ecosistema en tiempo real, pedir soporte con un botón y recibir notificaciones de mejoras.</p>
+        </div>
+            
+        <div class="block">
+            <h4>40s - 44s</h4>
+            <p>Toda esta maquinaria, desde cero, por un único pago de 396.000 pesos. Nosotros construimos todo, usted solo se preocupa por cobrar y ganar.</p>
+        </div>
+            
+        <div class="block">
+            <h4>44s - 49s</h4>
+            <p>Tiene dos opciones: escríbame ahora mismo para llevar su negocio al siguiente nivel, o comparta esto con alguien que tenga la visión para aprovechar este precio ridículamente bajo con resultados de otro nivel. ¿Qué esperan? Hablemos de una por WhatsApp.</p>
+        </div>
+
+    </div>
+
+    <script>
+        let seconds = 0;
+        let timer = null;
+        const timerDisplay = document.getElementById('timer');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+
+        function toggleTimer() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+                playPauseBtn.innerText = "Reanudar";
+            } else {
+                timer = setInterval(() => {
+                    seconds++;
+                    let mins = Math.floor(seconds / 60);
+                    let secs = seconds % 60;
+                    timerDisplay.innerText = 
+                        (mins < 10 ? "0" + mins : mins) + ":" + (secs < 10 ? "0" + secs : secs);
+                }, 1000);
+                playPauseBtn.innerText = "Pausa";
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timer = null;
+            seconds = 0;
+            timerDisplay.innerText = "00:00";
+            playPauseBtn.innerText = "Iniciar / Pausa";
+        }
+    </script>
+</body>
+</html>
